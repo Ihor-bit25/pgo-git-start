@@ -1,11 +1,9 @@
 public class Ksiazka {
-    // Приватні поля
-    private String tytul;
-    private String autor;
-    private int liczbaStron;
-    private boolean dostepna;
+    public String tytul;
+    public String autor;
+    public int liczbaStron;
+    public boolean dostepna;
 
-    // Конструктор, що встановлює всі поля
     public Ksiazka(String tytul, String autor, int liczbaStron, boolean dostepna) {
         this.tytul = tytul;
         this.autor = autor;
@@ -13,18 +11,12 @@ public class Ksiazka {
         this.dostepna = dostepna;
     }
 
-    // Метод для виведення інформації
     public void wypiszInfo() {
-        System.out.println("Tytuł: " + tytul + ", Autor: " + autor + 
-                           ", Stron: " + liczbaStron + ", Dostępna: " + (dostepna ? "Tak" : "Nie"));
+        String status = dostepna ? "Tak" : "Nie";
+        System.out.println("Tytul: " + tytul + ", Autor: " + autor + ", Stron: " + liczbaStron + ", Dostepna: " + status);
     }
 
-    // Методи для зміни статусу доступності
     public void wypozycz() {
-        dostepna = false;
-    }
-
-    public void zwroc() {
-        dostepna = true;
+        this.dostepna = false;
     }
 }
